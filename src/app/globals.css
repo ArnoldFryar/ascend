@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  ASCEND design tokens. Surfaces: deep navy and graphite. Accent: electric blue.
+  Status colors are reserved for state (good, attention, risk) and always ship with a label or icon.
+  Chart series use the validated reference palette (dataviz skill) stepped per mode.
+*/
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-3: #e7eaef;
+  --border: #e1e5eb;
+  --border-strong: #cdd3dc;
+  --text: #0e1626;
+  --text-2: #4d5868;
+  --text-3: #7c8697;
+  --accent: #1f6fd1;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6f0fc;
+  --good: #0f7a2a;
+  --good-soft: #e5f4e9;
+  --warn: #9a5b00;
+  --warn-soft: #fdf3dc;
+  --risk: #c22f30;
+  --risk-soft: #fbe8e8;
+  --nav: #0a1222;
+  --nav-2: #121c30;
+  --nav-text: #aeb8c9;
+  --nav-text-strong: #f1f4f9;
+  --ring: #257de0;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-muted: #c3cad5;
+  --seq-0: #eef1f5;
+  --seq-1: #cce3fd;
+  --seq-2: #84b9f3;
+  --seq-3: #338ced;
+  --seq-4: #1b64be;
+  --seq-5: #0e3d7e;
+  --grid: #e8ebf0;
+}
+
+.dark {
+  --bg: #070c16;
+  --surface: #0f1625;
+  --surface-2: #141d2f;
+  --surface-3: #1b2538;
+  --border: #1f2a3e;
+  --border-strong: #2c3a52;
+  --text: #e9edf3;
+  --text-2: #a3adbd;
+  --text-3: #6f7b8f;
+  --accent: #3a8ff0;
+  --accent-fg: #06101f;
+  --accent-soft: #10223d;
+  --good: #3cc35a;
+  --good-soft: #0f2a19;
+  --warn: #f2b33d;
+  --warn-soft: #2d2410;
+  --risk: #f06a6b;
+  --risk-soft: #321617;
+  --nav: #050a13;
+  --nav-2: #0d1525;
+  --ring: #3a8ff0;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-muted: #3a4760;
+  --seq-0: #151e30;
+  --seq-1: #0f3363;
+  --seq-2: #1757ac;
+  --seq-3: #2370cd;
+  --seq-4: #519ced;
+  --seq-5: #9dc8f7;
+  --grid: #1a2436;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-risk: var(--risk);
+  --color-risk-soft: var(--risk-soft);
+  --color-nav: var(--nav);
+  --color-nav-2: var(--nav-2);
+  --color-nav-text: var(--nav-text);
+  --color-nav-text-strong: var(--nav-text-strong);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+  }
+  *, ::before, ::after { border-color: var(--border); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  input, select, textarea, button { font: inherit; }
+  [type='number'] { font-variant-numeric: tabular-nums; }
+}
+
+.num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-full { width: 100% !important; margin: 0 !important; }
+}
